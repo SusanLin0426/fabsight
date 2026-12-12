@@ -85,7 +85,7 @@ ALTER TABLE Employee DROP CONSTRAINT IF EXISTS ck_employee_1;
 ALTER TABLE Employee ADD CONSTRAINT ck_employee_1 CHECK (JobRole IN ('OPERATOR', 'PROCESS_ENG', 'EQUIP_ENG', 'TECHNICIAN', 'QUALITY_ENG',
                                                                     'SALES_REP', 'SALES_MGR', 'PLANNER'));
 INSERT INTO Employee (EmployeeID, EmployeeNumber, FabID, LastName, FirstName, JobRole, Shift, HireDate, Status) VALUES
- (41, 'E10041', 1, 'Chen', 'Olivia', 'SALES_REP', 'DAY', '2021-03-01', 'ACTIVE'),
+ (41, 'E10041', 1, 'Lin', 'Susan', 'SALES_REP', 'DAY', '2021-03-01', 'ACTIVE'),
  (42, 'E10042', 1, 'Park', 'Daniel', 'SALES_MGR', 'DAY', '2018-07-16', 'ACTIVE'),
  (43, 'E10043', 1, 'Lopez', 'Maria', 'PLANNER', 'DAY', '2020-01-06', 'ACTIVE')
 ON CONFLICT DO NOTHING;
