@@ -48,7 +48,7 @@ def act(k, who, t):
     f, c = COL[who]
     return f'{k} [shape=box, style="rounded,filled", fillcolor="{f}", color="{c}", label=<<FONT POINT-SIZE="8" COLOR="{c}"><B>{who.upper()}</B></FONT><BR/>{t}>];'
 def dec(k, t): return f'{k} [shape=diamond, style=filled, fillcolor="white", color="#52514e", label="{t}", fontsize=9];'
-pr = ['digraph P {', f'graph [rankdir=LR, nodesep=0.35, ranksep=0.3, {H}, pad=0.2];',
+pr = ['digraph P {', f'graph [rankdir=TB, nodesep=0.5, ranksep=0.3, {H}, pad=0.2];',
       f'node [{H}, fontsize=10]; edge [color="#52514e", arrowsize=0.7, fontsize=9, {H}];',
       'start [shape=circle, label="", width=0.22, style=filled, fillcolor="#1E8449"];',
       act('c1', 'Sales', 'Enter quote request<BR/>(customer, product,<BR/>wafers, due date)'),
