@@ -1,0 +1,8 @@
+numpy
+pandas
+scikit-learn
+matplotlib
+pillow
+sqlalchemy>=2.0
+psycopg[binary]
+streamlit

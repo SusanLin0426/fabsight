@@ -1,0 +1,22 @@
+{
+ "source": "WM-811K (Wu, Jang & Chen 2015), file LSWMD.pkl",
+ "maps_total": 811457,
+ "maps_labeled": 172950,
+ "maps_unlabeled": 638507,
+ "lots_total": 46293,
+ "labels_all": {
+  "Center": 4294,
+  "Donut": 555,
+  "Edge-Loc": 5189,
+  "Edge-Ring": 9680,
+  "Loc": 3593,
+  "Near-full": 149,
+  "Random": 866,
+  "Scratch": 1193,
+  "none": 147431
+ },
+ "kept": 50519,
+ "kept_none_sample": 25000,
+ "resized_to": 32,
+ "seed": 2433
+}
