@@ -316,6 +316,11 @@ elif page == 'Pipeline & models':
 # ==================================================================================================== AUDIT LOG
 elif page == 'Audit log':
     st.title('Audit log (who decided what)')
-    rows = s.scalars(select(AuditLog).options(joinedload(AuditLog.employee)).order_by(AuditLog.AuditID.desc()).limit(200)).all()
+    groups = {'All': None, 'Quotes and orders': 'QUOTE%', 'Lot decisions': 'LOT%', 'Wafer-map labels': 'LABEL%', 'Models': 'MODEL%'}
+    g = st.radio('Show', list(groups), horizontal=True)
+    q = select(AuditLog).options(joinedload(AuditLog.employee))
+    if groups[g]: q = q.where(AuditLog.Action.like(groups[g]))
+    st.caption(f"{s.scalar(select(func.count()).select_from(q.subquery()))} entries (newest first, at most 200 shown)")
+    rows = s.scalars(q.order_by(AuditLog.AuditID.desc()).limit(200)).all()
     st.dataframe(df([(a.At, a.employee.name if a.employee else 'pipeline', a.Action, a.EntityType, a.EntityID, a.Detail) for a in rows],
                     ['When', 'Who', 'Action', 'Entity', 'ID', 'Detail']), hide_index=True, width='stretch')
