@@ -8,7 +8,7 @@ models and a workflow application. This repository holds the final version of al
 
 | Part | What | Where |
 |---|---|---|
-| I | Course modeling exercise (insurance example, not part of FabSight) – see note | `part1/README.md` |
+| I | Conceptual ER model (22 entities) – diagram, DBML, DDL | `part1/` |
 | Proposal | FabSight idea | `docs/susan_lin_proposal.docx` |
 | II | Data lake + optimized logical schema (27 tables) | `scripts/model.py`, `scripts/gen.py` → `out/p2/lin_semi_p2_schema.sql`, `scripts/build_lake.py`, `sql/lin_p2_queries.sql`, `docs/lin_p2_report.docx` |
 | III | Physical design, use cases, ML, cloud | `sql/lin_p3_physical.sql`, `scripts/bench_p3.py`, `sql/lin_p3_bigquery.sql`, `archive/part3/ml_p3.py`, `docs/lin_p3_report.docx` |

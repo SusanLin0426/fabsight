@@ -1,0 +1,376 @@
+// FabSight - Susan Lin. Paste into https://dbdiagram.io (Import > DBML) to view or edit the diagram
+
+Table Fab [headercolor: #2E86C1] {
+  FabID INTEGER [pk, not null, note: 'Surrogate key']
+  FabCode VARCHAR(10) [not null, note: 'Business code, e.g. TW-F1']
+  FabName VARCHAR(60) [not null, note: 'Plant name']
+  Country VARCHAR(40) [not null, note: 'Country']
+  City VARCHAR(40) [not null, note: 'City']
+  WaferSizeMM SMALLINT [not null, note: 'Wafer diameter processed (200 or 300 mm)']
+  TimeZone VARCHAR(40) [not null, note: 'IANA time zone used for shift reporting']
+  indexes {
+    (FabCode) [unique, name: "ak_fab"]
+  }
+  Note: 'A wafer fabrication plant of the company.'
+}
+
+Table Employee [headercolor: #2E86C1] {
+  EmployeeID INTEGER [pk, not null, note: 'Surrogate key']
+  EmployeeNumber VARCHAR(20) [not null, note: 'HR badge number']
+  FabID INTEGER [not null, note: 'Home fab']
+  LastName VARCHAR(40) [not null, note: 'Last name']
+  FirstName VARCHAR(40) [not null, note: 'First name']
+  JobRole VARCHAR(20) [not null, note: 'OPERATOR, PROCESS_ENG, EQUIP_ENG, TECHNICIAN, QUALITY_ENG']
+  Shift VARCHAR(10) [null, note: 'A, B, C, D or DAY']
+  HireDate DATE [not null, note: 'Hire date']
+  Status VARCHAR(10) [not null, note: 'ACTIVE or LEFT']
+  indexes {
+    (EmployeeNumber) [unique, name: "ak_employee"]
+  }
+  Note: 'Fab staff: operators, process / equipment engineers and maintenance technicians.'
+}
+
+Table Customer [headercolor: #2E86C1] {
+  CustomerID INTEGER [pk, not null, note: 'Surrogate key']
+  CustomerCode VARCHAR(20) [not null, note: 'Business code']
+  CustomerName VARCHAR(80) [not null, note: 'Legal name']
+  Country VARCHAR(40) [not null, note: 'Country']
+  Segment VARCHAR(20) [not null, note: 'DATACENTER, MOBILE, PC, AUTOMOTIVE, CONSUMER']
+  QualityLevel VARCHAR(10) [not null, note: 'Required quality grade: STD or AUTO (automotive, stricter)']
+  indexes {
+    (CustomerCode) [unique, name: "ak_customer"]
+  }
+  Note: 'A company that buys memory products (module makers, OEMs, cloud, automotive).'
+}
+
+Table Product [headercolor: #CA6F1E] {
+  ProductID INTEGER [pk, not null, note: 'Surrogate key']
+  ProductCode VARCHAR(20) [not null, note: 'Device code, e.g. D1B-16G']
+  ProductName VARCHAR(60) [not null, note: 'Marketing name']
+  ProductFamily VARCHAR(10) [not null, note: 'DRAM or NAND']
+  TechnologyNode VARCHAR(10) [not null, note: 'Process node, e.g. 1-beta']
+  DieSizeMM2 NUMERIC(6,2) [not null, note: 'Die area in mm2']
+  GrossDiePerWafer INTEGER [not null, note: 'Die positions on one wafer']
+  indexes {
+    (ProductCode) [unique, name: "ak_product"]
+  }
+  Note: 'A chip product (device) made in the fab.'
+}
+
+Table Route [headercolor: #CA6F1E] {
+  RouteID INTEGER [pk, not null, note: 'Surrogate key']
+  RouteCode VARCHAR(20) [not null, note: 'Route name']
+  RouteVersion SMALLINT [not null, note: 'Version number']
+  ProductID INTEGER [not null, note: 'Product made by this route']
+  ProductName VARCHAR(60) [not null, note: 'Copy of the product name (redundant, removed in Part II)']
+  EffectiveFrom DATE [not null, note: 'First day the version may be used']
+  EffectiveTo DATE [null, note: 'Last day (open = current)']
+  indexes {
+    (RouteCode, RouteVersion) [unique, name: "ak_route"]
+  }
+  Note: 'The ordered list of process steps (flow) used to make a product. A product can have several route versions.'
+}
+
+Table Recipe [headercolor: #CA6F1E] {
+  RecipeID INTEGER [pk, not null, note: 'Surrogate key']
+  RecipeName VARCHAR(40) [not null, note: 'Recipe name']
+  RecipeVersion SMALLINT [not null, note: 'Version number']
+  StepType VARCHAR(10) [not null, note: 'LITHO, ETCH, DEP, CMP, IMPLANT, CLEAN, METRO']
+  ApprovedBy INTEGER [null, note: 'Engineer who released the version']
+  ApprovedAt TIMESTAMP [null, note: 'Release time']
+  Status VARCHAR(10) [not null, note: 'DRAFT, RELEASED, RETIRED']
+  indexes {
+    (RecipeName, RecipeVersion) [unique, name: "ak_recipe"]
+  }
+  Note: 'A versioned set of tool settings (time, temperature, gas flow, power) for one kind of step.'
+}
+
+Table RouteStep [headercolor: #CA6F1E] {
+  RouteID INTEGER [not null, note: 'Route']
+  StepSeq SMALLINT [not null, note: 'Order of the step within the route']
+  StepName VARCHAR(40) [not null, note: 'Step name, e.g. GATE_ETCH']
+  StepType VARCHAR(10) [not null, note: 'Kind of step (same as the default recipe StepType; removed in Part II)']
+  DefaultRecipeID INTEGER [not null, note: 'Recipe normally used']
+  IsMonitored BOOLEAN [not null, note: 'TRUE if tool sensors are collected at this step (SECOM steps)']
+  indexes {
+    (RouteID, StepSeq) [pk]
+  }
+  Note: 'One step of a route, in order. Weak entity identified by its route.'
+}
+
+Table EquipmentType [headercolor: #148F77] {
+  EquipTypeCode VARCHAR(20) [pk, not null, note: 'Tool model code']
+  Description VARCHAR(80) [not null, note: 'Description']
+  StepType VARCHAR(10) [not null, note: 'Kind of step the model performs']
+  VendorName VARCHAR(60) [not null, note: 'Tool vendor (repeated per model; moved to Vendor in Part II)']
+  VendorCountry VARCHAR(40) [not null, note: 'Vendor country (depends on vendor, not on the model; moved in Part II)']
+  Note: 'A tool model, e.g. a specific etch platform.'
+}
+
+Table Equipment [headercolor: #148F77] {
+  EquipmentID INTEGER [pk, not null, note: 'Surrogate key']
+  EquipmentCode VARCHAR(20) [not null, note: 'Tool ID painted on the tool, e.g. ETCH-03']
+  FabID INTEGER [not null, note: 'Fab where the tool is installed']
+  EquipTypeCode VARCHAR(20) [not null, note: 'Tool model']
+  InstallDate DATE [not null, note: 'Install date']
+  Status VARCHAR(10) [not null, note: 'PRODUCTIVE, STANDBY, DOWN, PM, RETIRED']
+  indexes {
+    (EquipmentCode) [unique, name: "ak_equipment"]
+  }
+  Note: 'One physical process or test tool installed in a fab.'
+}
+
+Table Chamber [headercolor: #148F77] {
+  EquipmentID INTEGER [not null, note: 'Tool']
+  ChamberCode VARCHAR(4) [not null, note: 'Chamber letter, e.g. A, B, C, D']
+  Status VARCHAR(10) [not null, note: 'UP or DOWN']
+  LastPMDate DATE [null, note: 'Date of last preventive maintenance']
+  indexes {
+    (EquipmentID, ChamberCode) [pk]
+  }
+  Note: 'A process chamber inside a cluster tool. Weak entity identified by its tool.'
+}
+
+Table Sensor [headercolor: #148F77] {
+  SensorID INTEGER [pk, not null, note: 'Surrogate key']
+  EquipmentID INTEGER [not null, note: 'Tool that records the signal']
+  ChamberCode VARCHAR(4) [not null, note: 'Chamber ( = tool level)']
+  SensorName VARCHAR(40) [not null, note: 'Signal name']
+  Unit VARCHAR(10) [null, note: 'Engineering unit']
+  SecomFeature SMALLINT [null, note: 'Column number (1-590) in the SECOM data set']
+  indexes {
+    (EquipmentID, ChamberCode, SensorName) [unique, name: "ak_sensor"]
+  }
+  Note: 'A signal recorded by a tool or chamber (temperature, pressure, RF power...). SECOM feature columns map to sensors.'
+}
+
+Table MaintenanceEvent [headercolor: #148F77] {
+  MaintEventID INTEGER [pk, not null, note: 'Surrogate key']
+  EquipmentID INTEGER [not null, note: 'Tool']
+  ChamberCode VARCHAR(4) [null, note: 'Chamber, if the work was on one chamber']
+  EventType VARCHAR(12) [not null, note: 'PM, UNSCHEDULED, CALIBRATION']
+  StartTime TIMESTAMP [not null, note: 'Tool down time']
+  EndTime TIMESTAMP [null, note: 'Tool back up time']
+  TechnicianID INTEGER [not null, note: 'Technician']
+  TechnicianName VARCHAR(80) [not null, note: 'Technician name (copy of Employee; removed in Part II)']
+  Summary VARCHAR(200) [null, note: 'One-line summary']
+  ExcursionID INTEGER [null, note: 'Excursion that triggered the repair, if any']
+  LogFilePath VARCHAR(200) [not null, note: 'File path of the repair note (replaced by a data-lake object in Part II)']
+  Note: 'Preventive (PM) or unscheduled repair work on a tool. The free-text technician log lives in the data lake.'
+}
+
+Table WorkOrder [headercolor: #7D3C98] {
+  WorkOrderID INTEGER [pk, not null, note: 'Surrogate key']
+  WorkOrderNumber VARCHAR(20) [not null, note: 'Order number']
+  CustomerID INTEGER [null, note: 'Customer (NULL = build for stock)']
+  ProductID INTEGER [not null, note: 'Product']
+  WaferQty INTEGER [not null, note: 'Wafers ordered']
+  DueDate DATE [not null, note: 'Due date']
+  Priority SMALLINT [not null, note: '1 = hot lot ... 5 = normal']
+  indexes {
+    (WorkOrderNumber) [unique, name: "ak_workorder"]
+  }
+  Note: 'A production order: a number of wafers of one product, usually for one customer.'
+}
+
+Table Lot [headercolor: #7D3C98] {
+  LotID INTEGER [pk, not null, note: 'Surrogate key']
+  LotCode VARCHAR(20) [not null, note: 'Lot number printed on the carrier']
+  ProductID INTEGER [not null, note: 'Product (determined by the route: RouteID -> ProductID; removed in Part II)']
+  ProductName VARCHAR(60) [not null, note: 'Copy of the product name (redundant, removed in Part II)']
+  RouteID INTEGER [not null, note: 'Route version used (also gives the product)']
+  WorkOrderID INTEGER [null, note: 'Work order (NULL = engineering lot)']
+  FabID INTEGER [not null, note: 'Fab']
+  ParentLotID INTEGER [null, note: 'Lot this lot was split from']
+  LotType VARCHAR(10) [not null, note: 'PROD, ENG, MONITOR']
+  StartTime TIMESTAMP [not null, note: 'Lot start']
+  WaferCount SMALLINT [not null, note: 'Wafers in the lot']
+  Status VARCHAR(10) [not null, note: 'WIP, HOLD, SHIPPED, SCRAPPED']
+  indexes {
+    (LotCode) [unique, name: "ak_lot"]
+  }
+  Note: 'A group of up to 25 wafers that move through the fab together. One SECOM record = one lot.'
+}
+
+Table Wafer [headercolor: #7D3C98] {
+  WaferID BIGINT [pk, not null, note: 'Surrogate key']
+  ScribeID VARCHAR(20) [not null, note: 'Laser-scribed wafer ID']
+  LotID INTEGER [not null, note: 'Current lot']
+  SlotNo SMALLINT [not null, note: 'Slot in the carrier (1-25)']
+  Status VARCHAR(10) [not null, note: 'ACTIVE, SCRAPPED, SHIPPED']
+  indexes {
+    (ScribeID) [unique, name: "ak_wafer"]
+  }
+  Note: 'One silicon wafer, identified by its laser scribe ID.'
+}
+
+Table ProcessRun [headercolor: #7D3C98] {
+  RunID BIGINT [pk, not null, note: 'Surrogate key']
+  LotID INTEGER [not null, note: 'Lot']
+  RouteID INTEGER [not null, note: 'Route']
+  StepSeq SMALLINT [not null, note: 'Step']
+  PassNo SMALLINT [not null, note: '1 = first pass, 2+ = rework of the same step']
+  StepName VARCHAR(40) [not null, note: 'Copy of RouteStep.StepName (redundant, removed in Part II)']
+  EquipmentID INTEGER [not null, note: 'Tool']
+  ChamberCode VARCHAR(4) [null, note: 'Chamber used']
+  RecipeID INTEGER [not null, note: 'Recipe version actually used']
+  OperatorID INTEGER [null, note: 'Operator who tracked the lot in']
+  TrackInTime TIMESTAMP [not null, note: 'Start']
+  TrackOutTime TIMESTAMP [null, note: 'End']
+  indexes {
+    (LotID, RouteID, StepSeq, PassNo) [unique, name: "ak_processrun"]
+  }
+  Note: 'One pass of a lot through one route step on one tool/chamber with one recipe (track-in to track-out).'
+}
+
+Table SensorReading [headercolor: #7D3C98] {
+  RunID BIGINT [not null, note: 'Process run']
+  SensorID INTEGER [not null, note: 'Sensor']
+  Value DOUBLE_PRECISION [not null, note: 'Summary statistic (mean) of the signal during the run']
+  indexes {
+    (RunID, SensorID) [pk]
+  }
+  Note: 'Summary value of one sensor during one process run (the 590 SECOM measurements). Missing values are simply not stored.'
+}
+
+Table LotTestResult [headercolor: #C0392B] {
+  LotTestID INTEGER [pk, not null, note: 'Surrogate key']
+  LotID INTEGER [not null, note: 'Lot']
+  TestTime TIMESTAMP [not null, note: 'Test time (SECOM time stamp)']
+  TestType VARCHAR(12) [not null, note: 'INLINE or WAFER_SORT']
+  PassFail CHAR(4) [not null, note: 'PASS or FAIL']
+  YieldPct NUMERIC(5,2) [null, note: 'Good die / gross die x 100 (wafer sort only)']
+  TesterID INTEGER [null, note: 'Test tool']
+  indexes {
+    (LotID, TestTime) [unique, name: "ak_lottestresult"]
+  }
+  Note: 'In-line pass/fail test of a lot (the SECOM label: -1 = pass, 1 = fail) plus wafer-sort yield.'
+}
+
+Table DefectPattern [headercolor: #C0392B] {
+  PatternCode VARCHAR(10) [pk, not null, note: 'Center, Donut, Edge-Loc, Edge-Ring, Loc, Near-full, Random, Scratch, none']
+  Description VARCHAR(120) [not null, note: 'What the pattern looks like']
+  TypicalRootCause VARCHAR(120) [null, note: 'Usual process cause, e.g. CMP pressure, wafer handling']
+  Note: 'Reference list of wafer-map failure patterns (the 9 WM-811K classes) and their usual root causes.'
+}
+
+Table WaferMap [headercolor: #C0392B] {
+  WaferMapID BIGINT [pk, not null, note: 'Surrogate key']
+  WaferID BIGINT [not null, note: 'Wafer']
+  TestTime TIMESTAMP [not null, note: 'Sort time']
+  DieRows SMALLINT [not null, note: 'Map height in dies']
+  DieCols SMALLINT [not null, note: 'Map width in dies']
+  GoodDie INTEGER [not null, note: 'Passing dies']
+  TotalDie INTEGER [not null, note: 'Tested dies']
+  PatternCode VARCHAR(10) [null, note: 'Failure pattern (NULL = not yet classified)']
+  PatternDescription VARCHAR(120) [not null, note: 'Copy of the pattern description (redundant, removed in Part II)']
+  LabelSource VARCHAR(10) [null, note: 'MANUAL (engineer) or MODEL (classifier)']
+  LabelConfidence NUMERIC(4,3) [null, note: 'Classifier confidence 0-1']
+  ImagePath VARCHAR(200) [not null, note: 'File path of the map image (replaced by a data-lake object in Part II)']
+  indexes {
+    (WaferID, TestTime) [unique, name: "ak_wafermap"]
+  }
+  Note: 'Result of electrical wafer sort for one wafer: a die-level pass/fail map (image) and its failure pattern.'
+}
+
+Table Excursion [headercolor: #C0392B] {
+  ExcursionID INTEGER [pk, not null, note: 'Surrogate key']
+  ExcursionCode VARCHAR(20) [not null, note: 'Case number']
+  DetectedAt TIMESTAMP [not null, note: 'Detection time']
+  DetectionRule VARCHAR(40) [not null, note: 'Rule that fired, e.g. 3 FAIL lots in 24 h']
+  Severity VARCHAR(8) [not null, note: 'LOW, MEDIUM, HIGH']
+  PatternCode VARCHAR(10) [null, note: 'Dominant wafer-map pattern']
+  SuspectEquipmentID INTEGER [null, note: 'Tool suspected as root cause']
+  OwnerID INTEGER [null, note: 'Quality engineer in charge']
+  Status VARCHAR(10) [not null, note: 'OPEN, CONTAINED, CLOSED']
+  ClosedAt TIMESTAMP [null, note: 'Close time']
+  indexes {
+    (ExcursionCode) [unique, name: "ak_excursion"]
+  }
+  Note: 'A yield excursion: an abnormal run of failing lots or wafers that engineers must investigate.'
+}
+
+Table ExcursionLot [headercolor: #C0392B] {
+  ExcursionID INTEGER [not null, note: 'Excursion']
+  LotID INTEGER [not null, note: 'Affected lot']
+  Disposition VARCHAR(10) [not null, note: 'RELEASE, REWORK, SCRAP, HOLD']
+  indexes {
+    (ExcursionID, LotID) [pk]
+  }
+  Note: 'Lots affected by an excursion (an excursion hits many lots; a lot can be in several excursions).'
+}
+
+TableGroup "Organization & Customers" {
+  Fab
+  Employee
+  Customer
+}
+
+TableGroup "Product & Process Definition" {
+  Product
+  Route
+  Recipe
+  RouteStep
+}
+
+TableGroup "Equipment & Maintenance" {
+  EquipmentType
+  Equipment
+  Chamber
+  Sensor
+  MaintenanceEvent
+}
+
+TableGroup "Production (WIP) & Sensor Data" {
+  WorkOrder
+  Lot
+  Wafer
+  ProcessRun
+  SensorReading
+}
+
+TableGroup "Quality, Test & Excursions" {
+  LotTestResult
+  DefectPattern
+  WaferMap
+  Excursion
+  ExcursionLot
+}
+
+Ref: Employee.FabID > Fab.FabID
+Ref: Route.ProductID > Product.ProductID
+Ref: Recipe.ApprovedBy > Employee.EmployeeID
+Ref: RouteStep.RouteID > Route.RouteID
+Ref: RouteStep.DefaultRecipeID > Recipe.RecipeID
+Ref: Equipment.FabID > Fab.FabID
+Ref: Equipment.EquipTypeCode > EquipmentType.EquipTypeCode
+Ref: Chamber.EquipmentID > Equipment.EquipmentID
+Ref: Sensor.EquipmentID > Equipment.EquipmentID
+Ref: MaintenanceEvent.EquipmentID > Equipment.EquipmentID
+Ref: MaintenanceEvent.TechnicianID > Employee.EmployeeID
+Ref: MaintenanceEvent.ExcursionID > Excursion.ExcursionID
+Ref: WorkOrder.CustomerID > Customer.CustomerID
+Ref: WorkOrder.ProductID > Product.ProductID
+Ref: Lot.ProductID > Product.ProductID
+Ref: Lot.RouteID > Route.RouteID
+Ref: Lot.WorkOrderID > WorkOrder.WorkOrderID
+Ref: Lot.FabID > Fab.FabID
+Ref: Lot.ParentLotID > Lot.LotID
+Ref: Wafer.LotID > Lot.LotID
+Ref: ProcessRun.LotID > Lot.LotID
+Ref: ProcessRun.(RouteID, StepSeq) > RouteStep.(RouteID, StepSeq)
+Ref: ProcessRun.EquipmentID > Equipment.EquipmentID
+Ref: ProcessRun.(EquipmentID, ChamberCode) > Chamber.(EquipmentID, ChamberCode)
+Ref: ProcessRun.RecipeID > Recipe.RecipeID
+Ref: ProcessRun.OperatorID > Employee.EmployeeID
+Ref: SensorReading.RunID > ProcessRun.RunID
+Ref: SensorReading.SensorID > Sensor.SensorID
+Ref: LotTestResult.LotID > Lot.LotID
+Ref: LotTestResult.TesterID > Equipment.EquipmentID
+Ref: WaferMap.WaferID > Wafer.WaferID
+Ref: WaferMap.PatternCode > DefectPattern.PatternCode
+Ref: Excursion.PatternCode > DefectPattern.PatternCode
+Ref: Excursion.SuspectEquipmentID > Equipment.EquipmentID
+Ref: Excursion.OwnerID > Employee.EmployeeID
+Ref: ExcursionLot.ExcursionID > Excursion.ExcursionID
+Ref: ExcursionLot.LotID > Lot.LotID
