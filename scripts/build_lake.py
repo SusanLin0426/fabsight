@@ -1,7 +1,7 @@
 """Build the FabSight data lake (local mirror of gs://fabsight-lake-susan) and the ODS load files.
-Author: Susan Lin, Database Systems CSCI-GA.2433-001   (final version, Part IV)
+Susan Lin
 
-Two kinds of data are kept apart (rule from class: operational data vs. analytics data):
+Two kinds of data are kept apart (operational data vs. analytics data):
   OPERATIONAL (ODS) : FabSight's own day-to-day records - lots, wafers, process runs, tool sensor readings,
                       wafer-sort maps, repair notes, orders. FabSight is a teaching company, so these records
                       are produced by this script (fixed random seed = repeatable).

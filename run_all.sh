@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Susan Lin - CSCI-GA.2433-001 - FabSight: build the whole project from scratch (Parts II, III and IV)
-# Needs: Python 3.10+, PostgreSQL 15+ (psql, createdb, dropdb on PATH). Graphviz (dot) is optional - only for pictures.
+# Needs: Python 3.10+, PostgreSQL 15+ (psql, createdb, dropdb on PATH). Graphviz (dot) is optional - only for pictures
 # Database: FABSIGHT_PG = psql options (default "-d fabsight"); FABSIGHT_DB_URL = SQLAlchemy URL for the app/pipeline
 set -euo pipefail
 cd "$(dirname "$0")"

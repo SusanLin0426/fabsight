@@ -1,4 +1,4 @@
-"""Measure query times before and after the Part III physical design.   Author: Susan Lin"""
+"""Measure query times before and after the Part III physical design.   Susan Lin"""
 import os, subprocess, re, json, statistics, sys
 CONN = os.environ.get('FABSIGHT_PG', '-d fabsight').split()   # psql connection options
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))

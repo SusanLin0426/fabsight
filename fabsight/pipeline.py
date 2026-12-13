@@ -1,4 +1,5 @@
-"""FabSight data pipeline - the data-driven program module of Part IV.   Author: Susan Lin, CSCI-GA.2433-001
+"""FabSight data pipeline - the data-driven program module of Part IV
+Susan Lin
 
 One pipeline run does, without a person:
   1 INGEST   new files in lake/landing/ (prober wafer maps, CMMS repair notes)

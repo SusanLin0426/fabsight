@@ -1,5 +1,6 @@
 """Wafer-map generator for FabSight's own prober output (WM-811K encoding: 0 = no die, 1 = pass, 2 = fail).
-Used by the initial build (scripts/build_lake.py) and by tools/simulate_new_data.py.   Author: Susan Lin"""
+Used by the initial build (scripts/build_lake.py) and by tools/simulate_new_data.py.
+Susan Lin"""
 import numpy as np
 
 G = 32

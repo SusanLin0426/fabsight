@@ -1,4 +1,4 @@
-"""Settings for the FabSight application and data pipeline.   Author: Susan Lin, CSCI-GA.2433-001"""
+"""Settings for the FabSight application and data pipeline.   Susan Lin"""
 import os
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))

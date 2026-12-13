@@ -2,7 +2,7 @@
 Model A: wafer-map pattern classifier (images)       - supervised (Random Forest, KNN, MLP compared)
 Model B: repair-note topic clustering (free text)    - unsupervised (TF-IDF + K-means)
 Model C: abnormal-lot detection (590 sensor values)   - unsupervised (Isolation Forest)
-Author: Susan Lin, CSCI-GA.2433-001"""
+Susan Lin"""
 import os, io, json, gzip, hashlib, subprocess, pickle
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt

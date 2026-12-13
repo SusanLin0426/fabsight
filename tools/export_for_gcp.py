@@ -1,5 +1,7 @@
-"""Export the analytics tables for Google Cloud (Cloud Storage -> BigQuery).   Author: Susan Lin, CSCI-GA.2433-001
-Writes gcp_upload/ - upload its content to gs://fabsight-lake-susan (same folder names), then run sql/lin_p4_bigquery.sql.
+"""Export the analytics tables for Google Cloud (Cloud Storage -> BigQuery).
+Susan Lin
+
+Writes gcp_upload/ - upload its content to gs://fabsight-lake-susan, then run sql/lin_p4_bigquery.sql.
 usage: python3 tools/export_for_gcp.py
 """
 import os, sys, shutil, gzip, glob

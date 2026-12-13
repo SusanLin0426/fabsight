@@ -1,4 +1,5 @@
-"""SQLAlchemy ORM mapping of the FabSight ODS (schema ods) - Part IV.   Author: Susan Lin, CSCI-GA.2433-001
+"""SQLAlchemy ORM mapping of the FabSight ODS (schema ods) - Part IV.
+Susan Lin
 
 The tables were created by SQL scripts (Parts II-IV), so the classes map existing tables; they do not create them.
 PostgreSQL stores the unquoted names in lower case, so every column is given its lower-case name.

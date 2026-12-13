@@ -1,5 +1,6 @@
 """Part IV diagrams: use cases, quote process, data pipeline activity, application design, schema additions,
-final reference architecture.   Author: Susan Lin, CSCI-GA.2433-001"""
+final reference architecture
+Susan Lin"""
 import os, subprocess, shutil
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 FIG = os.path.join(ROOT, 'out', 'fig'); os.makedirs(FIG, exist_ok=True)

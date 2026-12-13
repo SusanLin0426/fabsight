@@ -1,6 +1,6 @@
-# Single source of truth for the FabSight semiconductor fab data model.
+# Single source of truth for the FabSight semiconductor fab data model
 # Stage 1 = conceptual ER model (Part I level). Stage 2 = optimized logical schema (Part II).
-# Author: Susan Lin, Database Systems CSCI-GA.2433-001
+# Susan Lin
 # col tuple: (name, type, flags, description)
 #   flags: P=PK part, A=alternate (natural) key part, N=nullable, D=NOT NULL DEFAULT ''
 #          R=redundant attribute kept in the conceptual model only (removed by normalization in Part II)

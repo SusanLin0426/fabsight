@@ -1,5 +1,6 @@
 """Convert the WM-811K file LSWMD.pkl (2.1 GB) into a small, analysis-ready file for the
-FabSight data lake external zone.        Author: Susan Lin, CSCI-GA.2433-001
+FabSight data lake external zone.
+Susan Lin
 
 usage:  python3 prep_wm811k.py  <path to LSWMD.pkl>  <output folder>
 output: wm811k_32.npz      labeled wafer maps resized to 32x32 (0 = no die, 1 = pass, 2 = fail)

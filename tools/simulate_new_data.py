@@ -1,4 +1,5 @@
-"""Simulate new production at FabSight so the pipeline has new data to process (demo tool).   Author: Susan Lin
+"""Simulate new production at FabSight so the pipeline has new data to process (for demo).
+Susan Lin
 
 It plays the role of the factory systems:
   MES / FDC  -> new lots, wafers, process runs, tool sensor readings, in-line test results (written to the ODS with the ORM)

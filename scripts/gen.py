@@ -1,5 +1,5 @@
 """Generate DDL (PostgreSQL), DBML (dbdiagram.io) and Graphviz ER diagram for stage 1 or 2.
-usage: python3 gen.py <stage> <outdir> <prefix>      Author: Susan Lin"""
+usage: python3 gen.py <stage> <outdir> <prefix>      Susan Lin"""
 import sys, os, html, subprocess, shutil
 sys.path.insert(0, os.path.dirname(__file__))
 from model import entities, AREAS

@@ -1,6 +1,6 @@
 -- FabSight - Project Part IV - schema additions for the end-to-end application and the data pipeline
 -- Author: Susan Lin, CSCI-GA.2433-001
--- Runs after lin_p3_physical.sql. Re-runnable.
+-- Runs after lin_p3_physical.sql. Re-runnable
 SET search_path TO ods;
 
 -- =====================================================================

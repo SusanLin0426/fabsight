@@ -1,7 +1,7 @@
 -- FabSight - Project Part IV - Big Data analytics on Google Cloud (BigQuery + BigQuery ML)
 -- Author: Susan Lin, CSCI-GA.2433-001
 -- Before: python3 tools/export_for_gcp.py, then upload the folders of gcp_upload/ (analytics/, curated/) to gs://fabsight-lake-susan
--- Run one block at a time in the BigQuery console (project "My First Project").
+-- Run one block at a time in the BigQuery console 
 
 -- 0. Dataset
 CREATE SCHEMA IF NOT EXISTS fabsight OPTIONS (location = 'US');

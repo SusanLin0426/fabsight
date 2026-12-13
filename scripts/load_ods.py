@@ -1,5 +1,6 @@
 """Load the ODS (PostgreSQL schema ods) from out/ods_csv using the stage-2 logical schema.
-usage: python3 load_ods.py [psql connection args...]   (default: local test server)   Author: Susan Lin"""
+usage: python3 load_ods.py [psql connection args...]  
+Susan Lin"""
 import sys, os, csv, subprocess, tempfile
 sys.path.insert(0, os.path.dirname(__file__))
 from model import entities

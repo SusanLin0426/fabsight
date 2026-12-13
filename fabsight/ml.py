@@ -1,6 +1,7 @@
-"""Machine-learning models of FabSight (data-driven module, Part IV).   Author: Susan Lin, CSCI-GA.2433-001
+"""Machine-learning models of FabSight (data-driven module, Part IV)
+Susan Lin
 
-Model A  wafer-map pattern classifier   Random forest   trained on WM-811K real maps (+ maps confirmed by FabSight engineers)
+Model A  wafer-map pattern classifier   Random forest   trained on WM-811K real maps 
 Model B  repair-note topics             TF-IDF + K-means on FabSight repair notes (names removed)
 Model C  unusual-lot detector           Isolation forest trained on SECOM (cold start), then on FabSight's own lots
 

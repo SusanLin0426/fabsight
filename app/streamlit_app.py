@@ -1,4 +1,5 @@
-"""FabSight - end-to-end workflow application (Project Part IV).   Author: Susan Lin, CSCI-GA.2433-001
+"""FabSight - end-to-end workflow application (Project Part IV)
+Susan Lin
 
 Run:  streamlit run app/streamlit_app.py
 All database work goes through the SQLAlchemy ORM (fabsight/orm.py); the ML insights come from the

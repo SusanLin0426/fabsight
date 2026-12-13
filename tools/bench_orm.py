@@ -1,4 +1,5 @@
-"""How the ORM queries of the application were optimized - measured.   Author: Susan Lin, CSCI-GA.2433-001
+"""How the ORM queries of the application were optimized - measured.
+Susan Lin
 Counts the SQL statements and the time of the same screen built in different ways.
 usage: python3 tools/bench_orm.py
 """
